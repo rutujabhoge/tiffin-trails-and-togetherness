@@ -6,15 +6,15 @@
       "capability": "code",
       "source": "Python 3 / Flask application with Jinja templates, static JavaScript/CSS, and SQLAlchemy models",
       "outcome": "Recreate the TiffinHub storefront, customer journeys, kitchen console, and TiffinBot in the existing TanStack Start app",
-      "status": "in_progress",
-      "next_action": "Implement and verify all detected pages and workflows"
+      "status": "verified",
+      "next_action": "None; all detected app routes and customer/kitchen workflows are rebuilt and checked"
     },
     {
       "capability": "schema",
       "source": "SQLite and SQLAlchemy models for menu items, plans, orders, subscriptions, NGO partners, donations, and chat messages",
       "outcome": "Move the app schema to Lovable Cloud with explicit access policies",
-      "status": "pending",
-      "next_action": "Create the Cloud schema and access rules"
+      "status": "verified",
+      "next_action": "None; Cloud schema, access rules, and source-defined fixtures were applied and counts checked"
     },
     {
       "capability": "records",
@@ -35,7 +35,7 @@
       "source": "Admin routes are public in the source; no roles or access checks detected",
       "outcome": "Protect kitchen tools behind verified Lovable Cloud sign-in and an admin role",
       "status": "pending",
-      "next_action": "Use the admin email requested from the user to grant the initial kitchen role"
+      "next_action": "Add the user's designated staff email to the admin allowlist; temporary verification access has been removed"
     },
     {
       "capability": "uploaded_file_bytes",
@@ -47,16 +47,16 @@
     {
       "capability": "external_providers",
       "source": "Optional Google Gemini fallback in TiffinBot; COD and UPI are simulated, with no live payment provider",
-      "outcome": "Preserve the optional Gemini capability and the existing simulated payment modes; do not add a new payment provider",
-      "status": "pending",
-      "next_action": "Keep the Gemini path available and request its existing key securely before live provider verification"
+      "outcome": "Preserve Gemini through the Lovable AI Gateway and keep the existing simulated payment modes; do not add a new payment provider",
+      "status": "verified",
+      "next_action": "None; TiffinBot returned a complete response in preview, and payments remain simulated"
     },
     {
       "capability": "public_endpoints",
       "source": "App-local JSON endpoints for orders, subscriptions, donations, tracking, and chatbot; no external callers detected",
       "outcome": "Move internal operations to authenticated or validated TanStack server functions; no external URL contract is known to preserve",
-      "status": "pending",
-      "next_action": "Implement and verify the corresponding app workflows"
+      "status": "verified",
+      "next_action": "None; internal app actions use validated TanStack server functions and no external caller contract was found"
     },
     {
       "capability": "callbacks",
@@ -82,9 +82,9 @@
     {
       "capability": "secrets",
       "source": "The archive includes an excluded .env file; inspection found variable names SECRET_KEY, DATABASE_URL, and GEMINI_API_KEY without reading values",
-      "outcome": "Replace the app/database secrets with Lovable Cloud; retain Gemini as an optional external provider without copying or exposing its value",
-      "status": "pending",
-      "next_action": "Request only the existing Gemini key through the secure secret form when live verification is ready"
+      "outcome": "Replace the source app/database secrets with Lovable Cloud; the Gemini path uses the managed AI Gateway, so no source key is needed",
+      "status": "verified",
+      "next_action": "None; source .env values were excluded and not copied"
     },
     {
       "capability": "cutover",
@@ -96,9 +96,9 @@
     {
       "capability": "verification",
       "source": "Source includes a 59-point Flask test suite, but source code will not be executed",
-      "outcome": "Verify the migrated app through its routes, customer workflows, Cloud writes/reads, and admin access boundary",
+      "outcome": "Build and focused tests passed; end-to-end order create/read, staff update, menu availability, portal, donation pages, chatbot, and mobile overflow were checked. Existing data import, real staff assignment, and cutover remain pending",
       "status": "pending",
-      "next_action": "Run focused tests and end-to-end preview checks after implementation"
+      "next_action": "Complete the remaining data, staff-email, and production-target steps after the user responds"
     }
   ]
 }

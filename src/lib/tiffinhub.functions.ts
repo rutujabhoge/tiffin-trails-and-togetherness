@@ -547,7 +547,7 @@ async function askGemini(question: string, menuItems: MenuItem[], mealPlans: Mea
     const planSummary = mealPlans.map((plan) => `${plan.name}: ₹${Math.round(Number(plan.price_per_meal))}/meal, weekly ₹${Math.round(Number(plan.weekly_price))}, monthly ₹${Math.round(Number(plan.monthly_price))}`).join("\n");
     const stream = await streamChatCompletion({
       model: "google/gemini-3.8-flash",
-      max_tokens: 300,
+      max_tokens: 1024,
       messages: [
         {
           role: "system",
