@@ -10,4 +10,6 @@
 - [ ] After preview, import existing SQLite records from sanitized CSV/JSON exports; blocked until the user supplies them.
 - [x] Add rutujabhoge@gmail.com to the kitchen sign-in allowlist.
 - [ ] Complete first verified sign-in with rutujabhoge@gmail.com and confirm kitchen access.
-- [ ] Confirm whether a production URL exists before cutover; none was found in the archive.
+- [ ] Confirm whether a production URL exists before cutover; none was found in the archive.- [ ] Add customer-facing interactive UPI QR/reference flow alongside cash on delivery; awaiting the owner's UPI ID for live QR details.
+- [ ] Import existing records from a sanitized CSV/JSON export; no export is attached yet.
+- [ ] Publish the site and confirm the production URL; the project is currently unpublished.
