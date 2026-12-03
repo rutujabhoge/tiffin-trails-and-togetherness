@@ -1,0 +1,104 @@
+{
+  "source": "code-archive",
+  "archive": "TiffinHub_Project.zip",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "Python 3 / Flask application with Jinja templates, static JavaScript/CSS, and SQLAlchemy models",
+      "outcome": "Recreate the TiffinHub storefront, customer journeys, kitchen console, and TiffinBot in the existing TanStack Start app",
+      "status": "in_progress",
+      "next_action": "Implement and verify all detected pages and workflows"
+    },
+    {
+      "capability": "schema",
+      "source": "SQLite and SQLAlchemy models for menu items, plans, orders, subscriptions, NGO partners, donations, and chat messages",
+      "outcome": "Move the app schema to Lovable Cloud with explicit access policies",
+      "status": "pending",
+      "next_action": "Create the Cloud schema and access rules"
+    },
+    {
+      "capability": "records",
+      "source": "A local SQLite file is in the archive; no sanitized CSV/JSON record export is attached. Source-defined menu, plan, and partner fixtures are also present in seed_data.py",
+      "outcome": "Recreate source-defined catalog and demo fixtures; do not import the excluded SQLite file. Existing customer/order records remain pending",
+      "status": "pending",
+      "next_action": "After the preview, request sanitized CSV/JSON exports of the application tables and any user records from the source database"
+    },
+    {
+      "capability": "auth_identities",
+      "source": "No authentication provider, login flow, or auth identity table detected; customer portal uses phone lookup",
+      "outcome": "No legacy login credentials or sessions to migrate; customer data is tracked under records",
+      "status": "not_applicable",
+      "next_action": "None unless an identity export reveals account records"
+    },
+    {
+      "capability": "authorization",
+      "source": "Admin routes are public in the source; no roles or access checks detected",
+      "outcome": "Protect kitchen tools behind verified Lovable Cloud sign-in and an admin role",
+      "status": "pending",
+      "next_action": "Use the admin email requested from the user to grant the initial kitchen role"
+    },
+    {
+      "capability": "uploaded_file_bytes",
+      "source": "No customer file uploads or app storage detected; archive diagrams and PDFs are project documentation, not storefront media",
+      "outcome": "No user-uploaded file bytes to migrate",
+      "status": "not_applicable",
+      "next_action": "None"
+    },
+    {
+      "capability": "external_providers",
+      "source": "Optional Google Gemini fallback in TiffinBot; COD and UPI are simulated, with no live payment provider",
+      "outcome": "Preserve the optional Gemini capability and the existing simulated payment modes; do not add a new payment provider",
+      "status": "pending",
+      "next_action": "Keep the Gemini path available and request its existing key securely before live provider verification"
+    },
+    {
+      "capability": "public_endpoints",
+      "source": "App-local JSON endpoints for orders, subscriptions, donations, tracking, and chatbot; no external callers detected",
+      "outcome": "Move internal operations to authenticated or validated TanStack server functions; no external URL contract is known to preserve",
+      "status": "pending",
+      "next_action": "Implement and verify the corresponding app workflows"
+    },
+    {
+      "capability": "callbacks",
+      "source": "No OAuth callbacks detected",
+      "outcome": "No callback to migrate",
+      "status": "not_applicable",
+      "next_action": "None"
+    },
+    {
+      "capability": "webhooks",
+      "source": "No webhooks detected",
+      "outcome": "No webhook to migrate",
+      "status": "not_applicable",
+      "next_action": "None"
+    },
+    {
+      "capability": "schedules",
+      "source": "No scheduled jobs or recurring external callbacks detected",
+      "outcome": "Subscription dates remain app data; no scheduled job to migrate",
+      "status": "not_applicable",
+      "next_action": "None"
+    },
+    {
+      "capability": "secrets",
+      "source": "The archive includes an excluded .env file; inspection found variable names SECRET_KEY, DATABASE_URL, and GEMINI_API_KEY without reading values",
+      "outcome": "Replace the app/database secrets with Lovable Cloud; retain Gemini as an optional external provider without copying or exposing its value",
+      "status": "pending",
+      "next_action": "Request only the existing Gemini key through the secure secret form when live verification is ready"
+    },
+    {
+      "capability": "cutover",
+      "source": "README documents local development only; no production URL or deployment target detected",
+      "outcome": "No production endpoint can be redirected based on the archive",
+      "status": "pending",
+      "next_action": "Confirm any existing production URL before cutover"
+    },
+    {
+      "capability": "verification",
+      "source": "Source includes a 59-point Flask test suite, but source code will not be executed",
+      "outcome": "Verify the migrated app through its routes, customer workflows, Cloud writes/reads, and admin access boundary",
+      "status": "pending",
+      "next_action": "Run focused tests and end-to-end preview checks after implementation"
+    }
+  ]
+}
