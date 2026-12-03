@@ -33,9 +33,9 @@
     {
       "capability": "authorization",
       "source": "Admin routes are public in the source; no roles or access checks detected",
-      "outcome": "Protect kitchen tools behind verified Lovable Cloud sign-in and an admin role",
+      "outcome": "Protect kitchen tools behind verified Lovable Cloud sign-in and an admin role; rutujabhoge@gmail.com is allowlisted",
       "status": "pending",
-      "next_action": "Add the user's designated staff email to the admin allowlist; temporary verification access has been removed"
+      "next_action": "The user must sign in and verify rutujabhoge@gmail.com; then confirm the admin role and kitchen access end to end"
     },
     {
       "capability": "uploaded_file_bytes",
@@ -96,9 +96,9 @@
     {
       "capability": "verification",
       "source": "Source includes a 59-point Flask test suite, but source code will not be executed",
-      "outcome": "Build and focused tests passed; end-to-end order create/read, staff update, menu availability, portal, donation pages, chatbot, and mobile overflow were checked. Existing data import, real staff assignment, and cutover remain pending",
+      "outcome": "Build and focused tests passed; end-to-end order create/read, staff update, menu availability, portal, donation sponsorship create/read, chatbot, and mobile overflow were checked. The temporary donation test row was removed. Existing data import, first staff sign-in, and cutover remain pending",
       "status": "pending",
-      "next_action": "Complete the remaining data, staff-email, and production-target steps after the user responds"
+      "next_action": "Import sanitized source records when supplied, verify the allowlisted staff sign-in, and confirm any production URL"
     }
   ]
 }

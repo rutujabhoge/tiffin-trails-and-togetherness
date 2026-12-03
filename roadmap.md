@@ -6,6 +6,8 @@
 - [x] Recreate the kitchen dashboard, order dispatch, menu editor, subscribers, and donation management.
 - [x] Add Cloud tables, seed the source-defined catalog and demo fixtures, and enforce admin-only access.
 - [x] Verify the preview build, customer order/track flow, staff menu/order updates, customer portal, meal-sharing pages, TiffinBot, and mobile layout; remove temporary test records.
+- [x] Confirm the donation-integrated experience: subscription meal transfers, direct sponsorship, partner listings, and kitchen delivery tracking; verify a sponsorship saves and reads back in Lovable Cloud.
 - [ ] After preview, import existing SQLite records from sanitized CSV/JSON exports; blocked until the user supplies them.
-- [ ] Grant kitchen access to the user's designated staff email; the verified test account and temporary role were removed.
+- [x] Add rutujabhoge@gmail.com to the kitchen sign-in allowlist.
+- [ ] Complete first verified sign-in with rutujabhoge@gmail.com and confirm kitchen access.
 - [ ] Confirm whether a production URL exists before cutover; none was found in the archive.
