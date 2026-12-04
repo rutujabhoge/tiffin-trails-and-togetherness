@@ -7,6 +7,7 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTr
 import { CartProvider, useCart } from "@/components/tiffinhub/cart-provider";
 import { TiffinBotWidget } from "@/components/tiffinhub/tiffinbot-widget";
 import { deliveryFeeForSubtotal, formatRupees } from "@/lib/tiffinhub-logic";
+import { resolveAppAssetUrl } from "@/lib/asset-urls";
 
 const navigation = [
   { to: "/menu" as const, label: "Weekly menu" },
@@ -52,7 +53,7 @@ function CartControl() {
           ) : (
             items.map((item) => (
               <article key={item.id} className="flex gap-3 border-b border-border pb-3 last:border-0">
-                <img src={item.imageUrl} alt="" className="h-16 w-16 shrink-0 rounded-sm object-cover" />
+                <img src={resolveAppAssetUrl(item.imageUrl)} alt="" className="h-16 w-16 shrink-0 rounded-sm object-cover" />
                 <div className="min-w-0 flex-1">
                   <h3 className="truncate text-sm font-semibold">{item.name}</h3>
                   <p className="mt-1 text-sm text-primary">{formatRupees(item.price * item.quantity)}</p>

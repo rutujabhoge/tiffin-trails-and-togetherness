@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { useCart } from "@/components/tiffinhub/cart-provider";
 import thaliPhoto from "@/assets/tiffin-thali.jpg.asset.json";
 import { formatRupees, prettyLabel } from "@/lib/tiffinhub-logic";
+import { resolveAppAssetUrl } from "@/lib/asset-urls";
 import type { MenuItem } from "@/lib/tiffinhub.types";
 
 const dietaryStyle: Record<string, string> = {
@@ -15,7 +16,7 @@ const dietaryStyle: Record<string, string> = {
 
 export function MenuItemCard({ item }: { item: MenuItem }) {
   const { addItem } = useCart();
-  const imageUrl = item.image_url ?? thaliPhoto.url;
+  const imageUrl = resolveAppAssetUrl(item.image_url ?? thaliPhoto.url);
 
   return (
     <article className="menu-card group overflow-hidden rounded-md border border-border bg-card shadow-sm">

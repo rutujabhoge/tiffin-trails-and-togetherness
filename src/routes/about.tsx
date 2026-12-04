@@ -3,6 +3,7 @@ import { Clock3, Leaf, ShieldCheck } from "lucide-react";
 import thaliPhoto from "@/assets/tiffin-thali.jpg.asset.json";
 import { PageIntro } from "@/components/tiffinhub/page-intro";
 import { tiffinPageHead } from "@/lib/seo";
+import { resolveAppAssetUrl } from "@/lib/asset-urls";
 
 export const Route = createFileRoute("/about")({
   head: () => tiffinPageHead("About TiffinHub | Homestyle Meals in Nagpur", "Meet TiffinHub’s homestyle meal service, daily kitchen routine, and food standards."),
@@ -18,7 +19,7 @@ function AboutRoute() {
         </div>
       </section>
       <section className="mx-auto grid max-w-7xl gap-9 px-4 py-12 sm:px-6 md:grid-cols-2 md:items-center lg:px-8">
-        <img src={thaliPhoto.url} alt="A freshly prepared tiffin meal with phulkas and vegetable dishes" className="aspect-[4/3] w-full rounded-md object-cover" />
+        <img src={resolveAppAssetUrl(thaliPhoto.url)} alt="A freshly prepared tiffin meal with phulkas and vegetable dishes" className="aspect-[4/3] w-full rounded-md object-cover" />
         <div>
           <p className="text-xs font-semibold uppercase text-forest">Made fresh, served simply</p>
           <h2 className="mt-2 font-serif text-3xl">A daily dabba, made with care.</h2>

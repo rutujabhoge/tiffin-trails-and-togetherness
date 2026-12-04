@@ -9,6 +9,7 @@ import { PlanCard } from "@/components/tiffinhub/plan-card";
 import { RouteError, RouteNotFound } from "@/components/tiffinhub/route-status";
 import { landingQueryOptions } from "@/lib/tiffinhub.queries";
 import { tiffinPageHead } from "@/lib/seo";
+import { resolveAppAssetUrl } from "@/lib/asset-urls";
 
 export const Route = createFileRoute("/")({
   head: () => tiffinPageHead("TiffinHub | Ghar Ka Khana, Rozana", "Fresh homestyle tiffins, flexible meal plans, and Nagpur delivery from TiffinHub."),
@@ -25,7 +26,7 @@ function Index() {
   return (
     <>
       <section className="hero-image relative isolate flex min-h-[min(74vh,680px)] items-end overflow-hidden bg-foreground">
-        <img src={thaliPhoto.url} alt="A fresh homestyle Indian tiffin served on a steel thali" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+        <img src={resolveAppAssetUrl(thaliPhoto.url)} alt="A fresh homestyle Indian tiffin served on a steel thali" className="absolute inset-0 -z-20 h-full w-full object-cover" />
         <div className="hero-scrim absolute inset-0 -z-10" />
         <div className="mx-auto w-full max-w-7xl px-4 pb-14 pt-20 text-background sm:px-6 sm:pb-16 lg:px-8">
           <div className="max-w-3xl">

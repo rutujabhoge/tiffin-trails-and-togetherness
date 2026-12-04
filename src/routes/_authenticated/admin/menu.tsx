@@ -16,6 +16,7 @@ import type { MenuDay } from "@/lib/tiffinhub-logic";
 import { adminMenuQueryOptions } from "@/lib/tiffinhub.queries";
 import { addAdminMenuItem, setAdminMenuAvailability } from "@/lib/tiffinhub-admin.functions";
 import { tiffinPageHead } from "@/lib/seo";
+import { resolveAppAssetUrl } from "@/lib/asset-urls";
 
 function parseDay(value: unknown): MenuDay | "all" | undefined {
   if (value === "all") return "all";
@@ -126,7 +127,7 @@ function AdminMenuRoute() {
             <tbody className="divide-y divide-border">
               {items.map((item) => (
                 <tr key={item.id}>
-                  <td className="px-4 py-3"><div className="flex items-center gap-3"><img src={item.image_url ?? ""} alt="" className="h-12 w-12 rounded-sm object-cover" /><span>{item.name}<span className="block text-xs text-muted-foreground">{prettyLabel(item.category)}</span></span></div></td>
+                  <td className="px-4 py-3"><div className="flex items-center gap-3"><img src={resolveAppAssetUrl(item.image_url ?? "")} alt="" className="h-12 w-12 rounded-sm object-cover" /><span>{item.name}<span className="block text-xs text-muted-foreground">{prettyLabel(item.category)}</span></span></div></td>
                   <td className="px-4 py-3">{prettyLabel(item.day_of_week)}<span className="block text-xs text-muted-foreground">{prettyLabel(item.meal_type)}</span></td>
                   <td className="px-4 py-3">{prettyLabel(item.dietary_type)}</td>
                   <td className="px-4 py-3">₹{Math.round(Number(item.price))}</td>

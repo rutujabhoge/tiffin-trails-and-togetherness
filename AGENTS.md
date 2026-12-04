@@ -31,3 +31,4 @@ use the editor.
 
 ## TiffinHub migration architecture
 - Keep the existing TanStack Start app as the only web shell, use `createServerFn` for app-internal data operations, store durable records in Lovable Cloud, and require server-verified `user_roles` checks for kitchen administration; this keeps the migrated app on the supported runtime and protects customer data.
+- Resolve Lovable-managed image paths through the published app origin before rendering so external hosts such as Vercel can load the same assets.
